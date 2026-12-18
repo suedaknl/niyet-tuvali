@@ -118,7 +118,17 @@ export async function generateWidget({
     throw new WidgetError('RATE_LIMIT', 'Çok sık istek gönderildi (ücretsiz kota). Bir dakika bekleyip tekrar dene.', 429);
   }
   if (!resp.ok) {
-    throw new WidgetError('UPSTREAM', `Yapay zekâ servisi hata verdi (HTTP ${resp.status}).`, 502);
+    // Google'ın kendi hata açıklamasını da göster (anahtar içermez):
+    // ör. "API key not valid", "API has not been used in project..." gibi.
+    let detail = '';
+    try {
+      const errBody = await resp.json();
+      detail = errBody?.error?.message ? ' ' + String(errBody.error.message).slice(0, 300) : '';
+    } catch {
+      /* gövde okunamadıysa sadece durum kodunu göster */
+    }
+    console.error('Gemini hata', resp.status, detail);
+    throw new WidgetError('UPSTREAM', `Yapay zekâ servisi hata verdi (HTTP ${resp.status}).${detail}`, 502);
   }
 
   let body;
