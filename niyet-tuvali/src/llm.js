@@ -16,7 +16,7 @@
 
 import { GEMINI_RESPONSE_SCHEMA, parseAndValidate, stableStringify } from './schema.js';
 
-export const DEFAULT_MODEL = 'gemini-2.5-flash';
+export const DEFAULT_MODEL = 'gemini-3.5-flash-lite'; // 2.5-flash yeni kullanıcılara kapandı
 export const TIMEOUT_MS = 15000;
 
 // Hata türleri: kullanıcıya gösterilecek anlaşılır Türkçe mesajlarla.
@@ -99,12 +99,17 @@ export async function generateWidget({
 
   let resp;
   try {
-    resp = await fetchImpl(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify(buildRequestBody({ intent, current, now, model })),
-      signal: controller.signal,
-    });
+    // Google "model çok yoğun" (503) derse bir kez daha dene.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      resp = await fetchImpl(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify(buildRequestBody({ intent, current, now, model })),
+        signal: controller.signal,
+      });
+      if (resp.status !== 503) break;
+      await new Promise((r) => setTimeout(r, 1200));
+    }
   } catch (e) {
     if (e && e.name === 'AbortError') {
       throw new WidgetError('TIMEOUT', 'Yapay zekâ zamanında cevap vermedi. Biraz sonra tekrar dene.', 504);
