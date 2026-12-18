@@ -1,0 +1,56 @@
+{
+  "_aciklama": "Golden set: 10 sabit niyet ve her biri için BEKLENEN kutu. 'now' sabit (determinizm). expected.type kesin eşleşmeli; expected.props içindeki alanlar varsa birebir eşleşmeli. Bu dosya sadece bilinçli bir kararla, insan onayıyla değiştirilir.",
+  "now": "2026-12-18T16:00:00+03:00 (Cuma, Europe/Istanbul)",
+  "cases": [
+    {
+      "id": "g01",
+      "intent": "Final sınavıma geri sayım koy, 15 Ocak saat 09:00",
+      "expected": { "type": "countdown", "title": "Final Sınavı", "message": "Final sınavına geri sayım hazırladım.", "color": "pink", "w": 3, "h": 2, "props": { "target": "2027-01-15T09:00", "showProgress": false } }
+    },
+    {
+      "id": "g02",
+      "intent": "Bugünkü yapılacaklarım: çamaşır, nümerik çalış, annemi ara",
+      "expected": { "type": "todo", "title": "Bugün Yapılacaklar", "message": "Bugünkü listeni hazırladım.", "color": "green", "w": 3, "h": 3, "props": { "items": [ { "label": "Çamaşır", "done": false }, { "label": "Nümerik çalış", "done": false }, { "label": "Annemi ara", "done": false } ] } }
+    },
+    {
+      "id": "g03",
+      "intent": "İstanbul hava durumu",
+      "expected": { "type": "weather", "title": "İstanbul Hava Durumu", "message": "İstanbul'un hava durumunu ekledim.", "color": "blue", "w": 3, "h": 2, "props": { "city": "İstanbul" } }
+    },
+    {
+      "id": "g04",
+      "intent": "Tokyo'da saat kaç onu göster",
+      "expected": { "type": "clock", "title": "Tokyo Saati", "message": "Tokyo saatini ekledim.", "color": "purple", "w": 2, "h": 1, "props": { "timezone": "Asia/Tokyo" } }
+    },
+    {
+      "id": "g05",
+      "intent": "GitHub profilime kısayol: github.com/suedaknl",
+      "expected": { "type": "link", "title": "GitHub Profilim", "message": "GitHub profiline kısayol ekledim.", "color": "gray", "w": 2, "h": 1, "props": { "url": "https://github.com/suedaknl" } }
+    },
+    {
+      "id": "g06",
+      "intent": "Bana bir not bırak: su içmeyi unutma",
+      "expected": { "type": "note", "title": "Hatırlatma", "message": "Notunu ekledim.", "color": "yellow", "w": 3, "h": 2, "props": { "text": "Su içmeyi unutma!" } }
+    },
+    {
+      "id": "g07",
+      "intent": "Bu haftaki çalışma saatlerim: pazartesi 2, salı 3, çarşamba 1, perşembe 4, cuma 2",
+      "expected": { "type": "chart", "title": "Haftalık Çalışma Saatleri", "message": "Çalışma saatlerini grafiğe döktüm.", "color": "blue", "w": 4, "h": 3, "props": { "data": [ { "label": "Pzt", "value": 2 }, { "label": "Sal", "value": 3 }, { "label": "Çar", "value": 1 }, { "label": "Per", "value": 4 }, { "label": "Cum", "value": 2 } ] } }
+    },
+    {
+      "id": "g08",
+      "intent": "Yılbaşına kaç gün kaldı",
+      "expected": { "type": "countdown", "title": "Yılbaşı", "message": "Yılbaşına geri sayım hazırladım.", "color": "green", "w": 3, "h": 2, "props": { "target": "2027-01-01T00:00", "showProgress": false } }
+    },
+    {
+      "id": "g09",
+      "intent": "Market listesi yap: süt, ekmek, yumurta",
+      "expected": { "type": "todo", "title": "Market Listesi", "message": "Market listeni hazırladım.", "color": "yellow", "w": 3, "h": 3, "props": { "items": [ { "label": "Süt", "done": false }, { "label": "Ekmek", "done": false }, { "label": "Yumurta", "done": false } ] } }
+    },
+    {
+      "id": "g10",
+      "intent": "Bana pizza sipariş et",
+      "expected": { "type": "unsupported", "message": "Sipariş veremiyorum; bu tuvale not, liste, geri sayım, saat, bağlantı, hava durumu ya da grafik kutusu ekleyebilirim." }
+    }
+  ]
+}

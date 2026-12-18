@@ -1,0 +1,18 @@
+{
+  "name": "niyet-tuvali",
+  "version": "1.0.0",
+  "description": "AI-native boş tuval: niyetini yaz, yapay zekâ bir kutu önersin, sen sakla.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test tests/*.test.js",
+    "eval": "node scripts/eval-golden.js",
+    "test:visual": "playwright test",
+    "screenshots": "node scripts/screenshots.js"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Niyet Tuvali — AI-native boş tuval</title>
+  <meta name="description" content="Boş bir tuvalle başla; ne istediğini yaz, yapay zekâ senin için bir kutu önersin." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='%23f4f1ea' stroke='%23222' stroke-width='2'/><rect x='8' y='8' width='9' height='7' rx='2' fill='%23ffcf5c'/><rect x='19' y='8' width='5' height='16' rx='2' fill='%237aa7ff'/><rect x='8' y='17' width='9' height='7' rx='2' fill='%2378d6a4'/></svg>" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- ============ GİRİŞ EKRANI (Z1) ============ -->
+  <main id="login-view" class="login" hidden>
+    <form id="login-form" class="login-card" autocomplete="off">
+      <div class="brand"><span class="brand-mark"></span>Niyet Tuvali</div>
+      <p class="login-lead">Boş bir tuvalle başla. Ne istediğini yaz, yapay zekâ sana bir kutu önersin.</p>
+      <label>Kullanıcı adı
+        <input id="login-user" name="username" required minlength="3" maxlength="24" placeholder="ör. sueda" autocomplete="username" />
+      </label>
+      <label>PIN (4-8 rakam)
+        <input id="login-pin" name="pin" type="password" inputmode="numeric" required minlength="4" maxlength="8" placeholder="••••" autocomplete="current-password" />
+      </label>
+      <button type="submit" class="btn primary">Giriş yap</button>
+      <p class="muted small">İlk girişte hesabın bu tarayıcıda oluşturulur. Her kullanıcı yalnızca kendi tuvalini görür.</p>
+      <p id="login-error" class="form-error" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- ============ UYGULAMA ============ -->
+  <div id="app-view" class="app" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark"></span>Niyet Tuvali</div>
+      <div class="topbar-right">
+        <span id="box-count" class="muted small"></span>
+        <span id="who" class="who"></span>
+        <button id="logout" class="btn ghost small">Çıkış</button>
+      </div>
+    </header>
+
+    <section id="canvas-wrap" class="canvas-wrap">
+      <div id="canvas" class="canvas" aria-label="Tuval"></div>
+      <div id="empty-hint" class="empty-hint" hidden>
+        <p class="empty-title">Tuvalin bomboş.</p>
+        <p class="muted">Aşağıya ne görmek istediğini yaz. Örneğin:</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </section>
+
+    <!-- Niyet yazma kutusu -->
+    <form id="composer" class="composer" autocomplete="off">
+      <div id="edit-chip" class="edit-chip" hidden>
+        <span id="edit-chip-text"></span>
+        <button type="button" id="edit-cancel" class="chip-x" aria-label="Düzenlemeyi iptal et">✕</button>
+      </div>
+      <div class="composer-row">
+        <input id="intent" maxlength="300" placeholder="Ne görmek istersin? ör. “Final sınavıma geri sayım koy”" aria-label="Niyetini yaz" />
+        <button type="button" id="mic" class="btn icon" title="Sesle söyle" aria-label="Sesle söyle" hidden>🎤</button>
+        <button type="submit" id="send" class="btn primary">Oluştur</button>
+      </div>
+    </form>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <noscript>Bu sayfa JavaScript gerektirir.</noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
