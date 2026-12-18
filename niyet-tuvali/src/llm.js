@@ -49,7 +49,8 @@ Kurallar:
 - message: kullanıcıya tek cümlelik Türkçe açıklama ("Final sınavına geri sayım hazırladım." gibi).
 - color: yellow | blue | green | pink | purple | gray. Kullanıcı renk söylemediyse tipe uygun birini seç.
 - w (genişlik) 2-8, h (yükseklik) 1-6 ızgara birimi. Varsayılanlar: note 3x2, todo 3x3, countdown 3x2, clock 2x1, link 2x1, weather 3x2, chart 4x3.
-- Niyet hiçbir kutu tipine uymuyorsa type="unsupported" seç, message'da nedenini kısaca söyle, diğer alanları boş/0 bırak.
+- Niyet hiçbir kutu tipine uymuyorsa (sipariş vermek, mesaj göndermek gibi) type="unsupported" seç; message'da kısaca nedenini söyle; title "", color "gray", w 2, h 1, props {} yaz ve hemen bitir.
+- "Yılbaşı" bir sonraki yılın 1 Ocak 00:00'ıdır (ör. 2027-01-01T00:00).
 - MEVCUT KUTU verilmişse bu bir DÜZENLEME isteğidir: mevcut kutuyu temel al, sadece istenen değişikliği yap, aynı tipi koru (kullanıcı açıkça başka tip istemedikçe). "büyüt/küçült" w ve h'yi değiştirir.`;
 
 // Kullanıcı mesajını hazırla. Aynı girdi -> aynı metin (deterministik).
@@ -66,6 +67,7 @@ export function buildRequestBody({ intent, current, now, model = DEFAULT_MODEL }
   const generationConfig = {
     temperature: 0,
     seed: 42,
+    maxOutputTokens: 800, // kutu tanımı kısa; model takılırsa uzun beklemeyelim
     responseMimeType: 'application/json',
     responseSchema: GEMINI_RESPONSE_SCHEMA,
   };
