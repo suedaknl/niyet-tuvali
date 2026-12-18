@@ -6,8 +6,8 @@ Claude'un Home Screen widget'larındaki fikri bir web sayfasına taşıdım: her
 
 | | |
 |---|---|
-| 🔗 **Canlı link** | https://BURAYA-VERCEL-LINKI.vercel.app |
-| 🎬 **Demo videosu** | https://youtu.be/BURAYA-VIDEO |
+| 🔗 **Canlı link** | https://niyet-tuvali-niyet-tuvali.vercel.app |
+| 🎬 **Demo videosu** | https://youtu.be/iodFng8jUs8 |
 | 👩‍💻 **Geliştiren** | Süeda Kanlı · Samsun Üniversitesi Yazılım Mühendisliği · [github.com/suedaknl](https://github.com/suedaknl) |
 
 ---
@@ -74,7 +74,7 @@ Bu, Ödev 9'daki *"decision, not generate"* ilkesinin devamı.
 
 - Düz HTML/CSS/JavaScript (ES modülleri). Framework ve build adımı yok.
 - Sürükle-bırak ve boyutlandırma: kütüphane kullanmadan, Pointer Events ile 12 sütunlu ızgara.
-- **Gemini Flash** (`gemini-2.5-flash`, `GEMINI_MODEL` ile değiştirilebilir), yapılandırılmış JSON çıktısıyla.
+- **Gemini Flash** (`gemini-3.5-flash-lite`, `GEMINI_MODEL` ile değiştirilebilir), yapılandırılmış JSON çıktısıyla.
 - **Vercel** (statik site + serverless function).
 - Hava durumu: **Open-Meteo** (ücretsiz, anahtar gerektirmiyor).
 - Sesli giriş: **Web Speech API** (Chrome/Edge'de 🎤 düğmesi).
@@ -107,7 +107,7 @@ AI çıktısını test edilebilir hale getirmek için **tüm girdileri sabitledi
 | Determinizmi bozan şey | Bu projede ne yaptım? |
 |---|---|
 | Rastgelelik | `temperature: 0`, `seed: 42` |
-| Model değişimi | Model sabit (`gemini-2.5-flash`), sürüm README'de yazıyor |
+| Model değişimi | Model sabit (`gemini-3.5-flash-lite`), sürüm README'de yazıyor |
 | Prompt ve şema | `src/llm.js` ve `src/schema.js` içinde sabit, testte hash'i kontrol ediliyor |
 | Tarih ve saat | Kod içinde "şimdi"ye bakılmıyor, `now` **parametre** olarak gönderiliyor. Testlerde ve golden set'te sabit: `2026-12-18T16:00:00+03:00` |
 | Sırasız nesneler | `stableStringify` anahtarları sıralıyor. Aynı kutu her zaman aynı hash'i veriyor |
@@ -155,7 +155,7 @@ npx playwright test    ->   7 /  7 geçti (art arda 2 kez çalıştırıldı, ik
 
 - Bir istek ≈ **950 girdi token'ı** (sistem promptu + şema + niyet) + ≈ **150 çıktı token'ı**.
 - **Gemini ücretsiz katman:** 0 TL (dakika ve gün başına istek sınırı var. Sınır aşılırsa sayfa "Çok sık istek gönderildi" der).
-- Ücretli katmanda gemini-2.5-flash fiyatıyla (≈ 0,30 $ / 1M girdi, 2,50 $ / 1M çıktı): istek başına ≈ **0,0007 $**, yani 1000 istek ≈ 0,7 $.
+- Ücretli katmana geçilirse Flash-Lite fiyatlarıyla istek başına yaklaşık **0,001 $'ın altında** (1000 istek < 1 $).
 - Hava durumu (Open-Meteo) ücretsiz.
 
 ---
@@ -166,7 +166,7 @@ Node.js 20 veya üstü gerekli.
 
 ```bash
 git clone https://github.com/suedaknl/niyet-tuvali.git
-cd niyet-tuvali
+cd niyet-tuvali/niyet-tuvali
 copy .env.example .env      # Mac/Linux: cp .env.example .env
 # .env dosyasını açıp GEMINI_API_KEY=... satırına kendi anahtarını yaz
 npm run dev                 # http://localhost:3000
@@ -188,8 +188,8 @@ npm run eval                      # gerçek modelle golden set (anahtar gerekli)
 
 1. Repoyu GitHub'a gönder.
 2. vercel.com → **Add New → Project** → repoyu seç.
-3. Framework Preset: **Other**. Build Command ve Output Directory boş kalsın.
-4. **Environment Variables:** `GEMINI_API_KEY` = anahtarın.
+3. Framework Preset: **Other**. **Root Directory: `niyet-tuvali`**. Build Command ve Output Directory boş kalsın.
+4. **Environment Variables:** `GEMINI_API_KEY` = anahtarın, `GEMINI_MODEL` = `gemini-3.5-flash-lite`.
 5. **Deploy**.
 
 > 🔐 API anahtarı **asla** repoda değil. `.env` dosyası `.gitignore`'da. Anahtar sadece Vercel'in ortam değişkeninde duruyor ve tarayıcıya hiç gönderilmiyor.
